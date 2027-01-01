@@ -86,3 +86,29 @@
     @apply bg-background text-foreground;
   }
 }
+/* ── lbc.network wallpaper match (Dec 31, 2026) ──────────────────────────
+   The page wallpaper is the SiteBackground component ported verbatim from
+   lbc.network: deterministic SVG starfield + nebula clouds in the exact
+   logo palette on the #05080F deep-space base. #root gets a stacking
+   context so the background layer (z-index -1) sits behind page content
+   and above this base colour. */
+#root{position:relative;z-index:0}
+body{background:#05080F}
+
+/* Star twinkle — identical to lbc.network (duration/delay per-star inline). */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-twinkle {
+    animation-name: star-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+}
