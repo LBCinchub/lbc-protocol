@@ -2,7 +2,7 @@ import React from 'react';
 import LBCLogo from '@/components/LBCLogo';
 import CuteRobot from './CuteRobot';
 
-// The chat mascot scene: the cute dark robot standing in front of a wall,
+// The chat mascot scene: the LBC bot — the ecosystem’s one recognized chat mascot — standing in front of a wall,
 // with the property's REAL logo hanging on the wall behind it. The logo is
 // the central LBCLogo component (the approved transparent artwork,
 // byte-exact) — never a redraw. The wall logo breathes, and its light
@@ -64,11 +64,7 @@ export default function ChatMascotScene({ variant = 'header', trick = null }) {
       >
         <div className={trick ? `mascot-trick trick-${trick}` : undefined}>
           <div className="mascot-bob">
-            <CuteRobot
-              eye="#A78BFA"
-              accent="#7C3AED"
-              accent2="#6366F1"
-              style={{ height: isHeader ? 68 : 38, width: 'auto', display: 'block' }}
+            <CuteRobot style={{ height: isHeader ? 68 : 38, width: 'auto', display: 'block' }}
             />
           </div>
         </div>

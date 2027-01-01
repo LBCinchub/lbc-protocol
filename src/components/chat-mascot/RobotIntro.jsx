@@ -69,17 +69,17 @@ export default function RobotIntro() {
     >
       <div className="intro-bot intro-bot-a">
         <div className="intro-bob">
-          <CuteRobot eye="#A78BFA" accent="#7C3AED" accent2="#6366F1" style={{ height: 76, width: 'auto', display: 'block' }} />
+          <CuteRobot style={{ height: 76, width: 'auto', display: 'block' }} />
         </div>
       </div>
       <div className="intro-bot intro-bot-b">
         <div className="intro-bob" style={{ animationDelay: '0.09s' }}>
-          <CuteRobot eye="#818CF8" accent="#A34FE0" accent2="#7C3AED" style={{ height: 68, width: 'auto', display: 'block' }} />
+          <CuteRobot style={{ height: 68, width: 'auto', display: 'block' }} />
         </div>
       </div>
       <div className="intro-bot intro-bot-c">
         <div className="intro-bob" style={{ animationDelay: '0.17s' }}>
-          <CuteRobot eye="#C4B5FD" accent="#6366F1" accent2="#A34FE0" style={{ height: 71, width: 'auto', display: 'block' }} />
+          <CuteRobot style={{ height: 71, width: 'auto', display: 'block' }} />
         </div>
       </div>
       <Heart className="intro-heart intro-heart-1" color="#A34FE0" />
