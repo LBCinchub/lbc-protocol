@@ -401,15 +401,6 @@ body{background:#05080F}
   }
 }
 
-@keyframes trick-wave-arm {
-  from {
-    transform: rotate(4deg);
-  }
-  to {
-    transform: rotate(-42deg);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .mascot-zzz {
     animation: mascot-zzz-float 2.6s ease-out forwards;
@@ -439,10 +430,643 @@ body{background:#05080F}
     animation: trick-stand 0.9s ease-in-out;
     transform-origin: 50% 100%;
   }
-  .trick-wave .robot-arm-r {
-    animation: trick-wave-arm 0.32s ease-in-out 4 alternate;
-    transform-box: fill-box;
-    transform-origin: 62% 6%;
+}
+
+/* ---- Chat mascot: the photo bot, layered ----------------------------------
+   The bot (see CuteRobot.jsx) is real artwork cut into parts — head,
+   torso, upper arm + forearm per arm, leg per leg — stacked as
+   full-canvas layers over a soft ground shadow. Every layer shares one
+   canvas, so the transform origins below are the bot's real joints, in
+   percent of the whole bot box: neck (49.5, 48.9), shoulders (22.2,
+   53.8) / (76.3, 53.6), right elbow (83.3, 62.9), hips (33.8, 72.1) /
+   (66.8, 72.5). Forearms pivot at the shoulder by default so a whole
+   arm swings as one rigid piece; the wave re-pivots the right forearm
+   to its elbow. Motion is eased and weighted — anticipation, overshoot,
+   settle — and he is never fully still: a slow head tilt and arm sway
+   keep him alive at idle. All animation runs only under
+   prefers-reduced-motion: no-preference, exactly like the tricks. */
+.photo-bot {
+  position: relative;
+}
+
+.bot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bot-layer img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.bot-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 62%;
+  height: 4.6%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.3) 55%,
+    transparent 72%
+  );
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.bot-head {
+  transform-origin: 49.5% 48.9%;
+}
+.bot-arm-l-upper,
+.bot-arm-l-fore {
+  transform-origin: 22.2% 53.8%;
+}
+.bot-arm-r-upper,
+.bot-arm-r-fore {
+  transform-origin: 76.3% 53.6%;
+}
+.bot-leg-l {
+  transform-origin: 33.8% 72.1%;
+}
+.bot-leg-r {
+  transform-origin: 66.8% 72.5%;
+}
+
+@keyframes bot-idle-head {
+  from {
+    transform: rotate(-1.1deg) translateY(0);
+  }
+  to {
+    transform: rotate(1.3deg) translateY(0.6%);
+  }
+}
+
+@keyframes bot-idle-arm-l {
+  from {
+    transform: rotate(1.2deg);
+  }
+  to {
+    transform: rotate(-1.2deg);
+  }
+}
+
+@keyframes bot-idle-arm-r {
+  from {
+    transform: rotate(-1.2deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* run — legs swing at the hips, arms pump opposite, head bobs, the
+   shadow pulses with each stride (0.36s cycle x5 = the 1.8s trick) */
+@keyframes bot-run-leg-a {
+  from {
+    transform: rotate(13deg);
+  }
+  to {
+    transform: rotate(-13deg);
+  }
+}
+@keyframes bot-run-leg-b {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes bot-run-arm-a {
+  from {
+    transform: rotate(-17deg);
+  }
+  to {
+    transform: rotate(17deg);
+  }
+}
+@keyframes bot-run-arm-b {
+  from {
+    transform: rotate(17deg);
+  }
+  to {
+    transform: rotate(-17deg);
+  }
+}
+@keyframes bot-run-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.2%);
+  }
+}
+@keyframes bot-run-shadow {
+  from {
+    transform: translateX(-50%) scaleX(1);
+  }
+  to {
+    transform: translateX(-50%) scaleX(0.84);
+  }
+}
+
+/* jump — crouch, launch, tuck, soft landing (0.8s, synced to the
+   wrapper's trick-jump squash) */
+@keyframes bot-jump-leg-l {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(6deg);
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes bot-jump-leg-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(-6deg);
+  }
+  45% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes bot-jump-arms {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(10deg);
+  }
+  45% {
+    transform: rotate(-26deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes bot-jump-head {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  18% {
+    transform: translateY(1.6%);
+  }
+  45% {
+    transform: translateY(-1%);
+  }
+  70% {
+    transform: translateY(1%);
+  }
+}
+@keyframes bot-jump-shadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+  18% {
+    transform: translateX(-50%) scaleX(1.08);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-50%) scaleX(0.55);
+    opacity: 0.55;
+  }
+  70% {
+    transform: translateX(-50%) scaleX(1.05);
+    opacity: 1;
+  }
+}
+
+/* dance — arms take turns in the air, little steps, head grooves (2s) */
+@keyframes bot-dance-arm-l {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  12%,
+  38% {
+    transform: rotate(-116deg);
+  }
+  50%,
+  88% {
+    transform: rotate(-12deg);
+  }
+}
+@keyframes bot-dance-arm-r {
+  0%,
+  38% {
+    transform: rotate(0deg);
+  }
+  50%,
+  76% {
+    transform: rotate(-116deg);
+  }
+  88% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes bot-dance-head {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  15%,
+  45% {
+    transform: rotate(-6deg) translateY(-1%);
+  }
+  30%,
+  60% {
+    transform: rotate(6deg) translateY(0);
+  }
+  80% {
+    transform: rotate(-4deg) translateY(-1.5%);
+  }
+}
+@keyframes bot-dance-leg-l {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15%,
+  45% {
+    transform: rotate(7deg);
+  }
+  30%,
+  60% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes bot-dance-leg-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  15%,
+  45% {
+    transform: rotate(-5deg);
+  }
+  30%,
+  60% {
+    transform: rotate(7deg);
+  }
+}
+
+/* wave — the right forearm swings up at the elbow beside the head,
+   overshoots, settles, wiggles twice, and comes back down (1.4s) */
+@keyframes bot-wave-fore {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  26% {
+    transform: rotate(-160deg);
+  }
+  34%,
+  82% {
+    transform: rotate(-152deg);
+  }
+  46% {
+    transform: rotate(-163deg);
+  }
+  58% {
+    transform: rotate(-152deg);
+  }
+  70% {
+    transform: rotate(-160deg);
+  }
+}
+@keyframes bot-wave-upper {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  26%,
+  82% {
+    transform: rotate(-17deg);
+  }
+}
+@keyframes bot-wave-head {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  26%,
+  82% {
+    transform: rotate(4deg);
+  }
+}
+
+/* nap — the wrapper tips him over; here the head settles, the arms
+   relax and the shadow stretches along the floor (2.6s) */
+@keyframes bot-nap-head {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22%,
+  72% {
+    transform: rotate(-7deg) translateY(1%);
+  }
+}
+@keyframes bot-nap-arms {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22%,
+  72% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes bot-nap-shadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+  }
+  22%,
+  72% {
+    transform: translateX(-38%) scaleX(1.35);
+  }
+}
+
+/* somersault — legs and arms tuck in while the wrapper flips him (1s) */
+@keyframes bot-flip-legs {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30%,
+  65% {
+    transform: rotate(-18deg);
+  }
+}
+@keyframes bot-flip-arm-l {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30%,
+  65% {
+    transform: rotate(24deg);
+  }
+}
+@keyframes bot-flip-arm-r {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30%,
+  65% {
+    transform: rotate(-24deg);
+  }
+}
+@keyframes bot-flip-head {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30%,
+  65% {
+    transform: translateY(2.4%);
+  }
+}
+@keyframes bot-flip-shadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-50%) scaleX(0.6);
+    opacity: 0.6;
+  }
+}
+
+/* sit — the legs fold (scale to the floor) while everything above the
+   hips lowers onto them; stand is the springy reverse (1.4s / 0.9s) */
+@keyframes bot-sit-legs {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  30%,
+  70% {
+    transform: scaleY(0.68);
+  }
+}
+@keyframes bot-sit-upper {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30%,
+  70% {
+    transform: translateY(8.6%);
+  }
+}
+@keyframes bot-sit-shadow {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+  }
+  30%,
+  70% {
+    transform: translateX(-50%) scaleX(1.14);
+  }
+}
+@keyframes bot-stand-upper {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-1.6%);
+  }
+  70% {
+    transform: translateY(0.4%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes bot-stand-legs {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  35% {
+    transform: scaleY(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bot-head {
+    animation: bot-idle-head 4.6s ease-in-out infinite alternate;
+  }
+  .bot-arm-l-upper,
+  .bot-arm-l-fore {
+    animation: bot-idle-arm-l 4.6s ease-in-out infinite alternate;
+  }
+  .bot-arm-r-upper,
+  .bot-arm-r-fore {
+    animation: bot-idle-arm-r 4.6s ease-in-out infinite alternate;
+  }
+
+  .trick-run .bot-leg-l {
+    animation: bot-run-leg-a 0.36s ease-in-out 5 alternate;
+  }
+  .trick-run .bot-leg-r {
+    animation: bot-run-leg-b 0.36s ease-in-out 5 alternate;
+  }
+  .trick-run .bot-arm-l-upper,
+  .trick-run .bot-arm-l-fore {
+    animation: bot-run-arm-a 0.36s ease-in-out 5 alternate;
+  }
+  .trick-run .bot-arm-r-upper,
+  .trick-run .bot-arm-r-fore {
+    animation: bot-run-arm-b 0.36s ease-in-out 5 alternate;
+  }
+  .trick-run .bot-head {
+    animation: bot-run-bob 0.36s ease-in-out 5;
+  }
+  .trick-run .bot-shadow {
+    animation: bot-run-shadow 0.36s ease-in-out 5 alternate;
+  }
+
+  .trick-jump .bot-leg-l {
+    animation: bot-jump-leg-l 0.8s ease-in-out;
+  }
+  .trick-jump .bot-leg-r {
+    animation: bot-jump-leg-r 0.8s ease-in-out;
+  }
+  .trick-jump .bot-arm-l-upper,
+  .trick-jump .bot-arm-l-fore,
+  .trick-jump .bot-arm-r-upper,
+  .trick-jump .bot-arm-r-fore {
+    animation: bot-jump-arms 0.8s ease-in-out;
+  }
+  .trick-jump .bot-head {
+    animation: bot-jump-head 0.8s ease-in-out;
+  }
+  .trick-jump .bot-shadow {
+    animation: bot-jump-shadow 0.8s ease-in-out;
+  }
+
+  .trick-dance .bot-arm-l-upper,
+  .trick-dance .bot-arm-l-fore {
+    animation: bot-dance-arm-l 2s ease-in-out;
+  }
+  .trick-dance .bot-arm-r-upper,
+  .trick-dance .bot-arm-r-fore {
+    animation: bot-dance-arm-r 2s ease-in-out;
+  }
+  .trick-dance .bot-head {
+    animation: bot-dance-head 2s ease-in-out;
+  }
+  .trick-dance .bot-leg-l {
+    animation: bot-dance-leg-l 2s ease-in-out;
+  }
+  .trick-dance .bot-leg-r {
+    animation: bot-dance-leg-r 2s ease-in-out;
+  }
+
+  .trick-wave .bot-arm-r-fore {
+    transform-origin: 83.3% 62.9%;
+    animation: bot-wave-fore 1.4s ease-in-out;
+  }
+  .trick-wave .bot-arm-r-upper {
+    animation: bot-wave-upper 1.4s ease-in-out;
+  }
+  .trick-wave .bot-head {
+    animation: bot-wave-head 1.4s ease-in-out;
+  }
+
+  .trick-nap .bot-head {
+    animation: bot-nap-head 2.6s ease-in-out;
+  }
+  .trick-nap .bot-arm-l-upper,
+  .trick-nap .bot-arm-l-fore,
+  .trick-nap .bot-arm-r-upper,
+  .trick-nap .bot-arm-r-fore {
+    animation: bot-nap-arms 2.6s ease-in-out;
+  }
+  .trick-nap .bot-shadow {
+    animation: bot-nap-shadow 2.6s ease-in-out;
+  }
+
+  .trick-somersault .bot-leg-l,
+  .trick-somersault .bot-leg-r {
+    animation: bot-flip-legs 1s ease-in-out;
+  }
+  .trick-somersault .bot-arm-l-upper,
+  .trick-somersault .bot-arm-l-fore {
+    animation: bot-flip-arm-l 1s ease-in-out;
+  }
+  .trick-somersault .bot-arm-r-upper,
+  .trick-somersault .bot-arm-r-fore {
+    animation: bot-flip-arm-r 1s ease-in-out;
+  }
+  .trick-somersault .bot-head {
+    animation: bot-flip-head 1s ease-in-out;
+  }
+  .trick-somersault .bot-shadow {
+    animation: bot-flip-shadow 1s ease-in-out;
+  }
+
+  .trick-sit .bot-leg-l,
+  .trick-sit .bot-leg-r {
+    transform-origin: 50% 100%;
+    animation: bot-sit-legs 1.4s ease-in-out;
+  }
+  .trick-sit .bot-torso,
+  .trick-sit .bot-head,
+  .trick-sit .bot-arm-l-upper,
+  .trick-sit .bot-arm-l-fore,
+  .trick-sit .bot-arm-r-upper,
+  .trick-sit .bot-arm-r-fore {
+    animation: bot-sit-upper 1.4s ease-in-out;
+  }
+  .trick-sit .bot-shadow {
+    animation: bot-sit-shadow 1.4s ease-in-out;
+  }
+
+  .trick-stand .bot-torso,
+  .trick-stand .bot-head,
+  .trick-stand .bot-arm-l-upper,
+  .trick-stand .bot-arm-l-fore,
+  .trick-stand .bot-arm-r-upper,
+  .trick-stand .bot-arm-r-fore {
+    animation: bot-stand-upper 0.9s ease-in-out;
+  }
+  .trick-stand .bot-leg-l,
+  .trick-stand .bot-leg-r {
+    transform-origin: 50% 100%;
+    animation: bot-stand-legs 0.9s ease-in-out;
   }
 }
 
