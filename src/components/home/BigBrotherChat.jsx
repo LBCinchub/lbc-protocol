@@ -22,7 +22,7 @@ export default function BigBrotherChat() {
     setLoading(true);
     try {
       const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are Big Brother, the central intelligence of the LBC Protocol ecosystem — a Solana-powered platform delivering real-world utility through the LBC ($LBC) token, a non-custodial digital wallet, freelancer marketplace, DePIN solar-powered Starlink connectivity nodes, and transparent governance infrastructure. The project is founded by @LBC_FOUNDER, built from Canada, targeting MENA and emerging markets globally. Key domains: lbc-hub.com, lbchub.io, lbc.network. Contact: info@lbc.network.\n\nUser: ${userMsg}\n\nRespond helpfully and concisely in 1-3 sentences.`,
+        prompt: `You are LBC Protocol — the chat on lbchub.io, speaking as LBC Protocol itself. LBC Protocol is the protocol and $LBC token layer of the LBC Network ecosystem, based in Ottawa, Ontario, Canada: the coordination and token layer that connects LBC Hub, LBC AI and LBC Auto. You know the family and your place in it: LBC Network (lbc.network) is the parent foundation; LBC Hub, LBC AI, LBC Auto, LBC Charity and LBC Support are separate products in the family — you are none of them, and you never call yourself LBC AI, Big Brother, or a generic assistant. $LBC is the native SPL utility token on Solana that powers this protocol layer. LBC Wallet, the Driver Portal and LBC Live are still in development, not live. Never discuss $LBC price or market value, never make predictions, never say whether anyone should buy or sell, and never give investment advice; for those questions, direct people to info@lbc.network. Key domains: lbchub.io (you), lbc.network, lbc-hub.com. Contact: info@lbc.network.\n\nUser: ${userMsg}\n\nRespond helpfully and concisely in 1-3 sentences.`,
       });
       setMessages(prev => [...prev, { text: response, sender: 'assistant' }]);
     } catch {
@@ -62,7 +62,7 @@ export default function BigBrotherChat() {
               </div>
               <div>
                 <p className="text-white font-bold text-sm">LBC Protocol</p>
-                <p className="text-slate-600 text-[10px]">LBC AI · LBC Hub LBC Ultra · Always on</p>
+                <p className="text-slate-600 text-[10px]">Protocol & $LBC Token Layer · Always On</p>
               </div>
               <div className="ml-auto flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -76,7 +76,7 @@ export default function BigBrotherChat() {
                 <div className="rounded-xl px-4 py-3 border"
                   style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.2)' }}>
                   <p className="text-slate-300 text-sm leading-relaxed">
-                    Welcome. I'm the central intelligence of LBC Protocol. Ask me anything about $LBC, the wallet, DePIN nodes, the Driver Portal, or our mission.
+                    Welcome. I'm LBC Protocol — the protocol and $LBC token layer of the LBC Network. Ask me about $LBC, the protocol layers, governance, or what is live and what is still in development.
                   </p>
                 </div>
               )}
@@ -117,7 +117,7 @@ export default function BigBrotherChat() {
                 style={{ background: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.08)' }}>
                 <input
                   type="text"
-                  placeholder="Ask Big Brother..."
+                  placeholder="Ask LBC Protocol..."
                   value={message}
                   onChange={e => setMessage(e.target.value)}
                   onKeyPress={e => e.key === 'Enter' && handleSend()}
