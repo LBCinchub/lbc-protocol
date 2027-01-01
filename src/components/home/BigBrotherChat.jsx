@@ -77,7 +77,7 @@ export default function BigBrotherChat() {
           whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
           onClick={() => setChatOpen(true)}
           aria-label="Open LBC Protocol chat"
-          className="fixed bottom-6 right-6 w-[92px] h-[76px] rounded-2xl overflow-hidden shadow-2xl z-50 ring-1 ring-white/15"
+          className="fixed bottom-6 right-6 w-[76px] h-[62px] rounded-2xl shadow-2xl z-50 ring-1 ring-white/15"
           style={{ boxShadow: '0 0 28px rgba(124,58,237,0.45)' }}>
           <ChatMascotScene variant="launcher" trick={trick} />
         </motion.button>
