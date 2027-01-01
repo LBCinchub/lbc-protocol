@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Send, Sparkles } from 'lucide-react';
+import { X, Send, Sparkles } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import ChatMascotScene from '@/components/chat-mascot/ChatMascotScene';
+import RobotIntro from '@/components/chat-mascot/RobotIntro';
 
 export default function BigBrotherChat() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -33,15 +35,28 @@ export default function BigBrotherChat() {
 
   return (
     <>
-      {/* Floating button */}
-      <motion.button
-        initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}
-        onClick={() => setChatOpen(!chatOpen)}
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-2xl z-50"
-        style={{ background: 'linear-gradient(135deg, #6366f1, #7c3aed)', boxShadow: '0 0 28px rgba(124,58,237,0.5)' }}>
-        {chatOpen ? <X className="w-5 h-5" /> : <MessageCircle className="w-6 h-6" />}
-      </motion.button>
+      {/* Floating button — closed: the mascot scene; open: the close button */}
+      {chatOpen ? (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
+          whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}
+          onClick={() => setChatOpen(false)}
+          aria-label="Close LBC Protocol chat"
+          className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-2xl z-50"
+          style={{ background: 'linear-gradient(135deg, #6366f1, #7c3aed)', boxShadow: '0 0 28px rgba(124,58,237,0.5)' }}>
+          <X className="w-5 h-5" />
+        </motion.button>
+      ) : (
+        <motion.button
+          initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }}
+          whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
+          onClick={() => setChatOpen(true)}
+          aria-label="Open LBC Protocol chat"
+          className="fixed bottom-6 right-6 w-[92px] h-[76px] rounded-2xl overflow-hidden shadow-2xl z-50 ring-1 ring-white/15"
+          style={{ boxShadow: '0 0 28px rgba(124,58,237,0.45)' }}>
+          <ChatMascotScene variant="launcher" />
+        </motion.button>
+      )}
 
       {/* Chat panel */}
       <AnimatePresence>
@@ -54,8 +69,10 @@ export default function BigBrotherChat() {
             className="fixed bottom-24 right-6 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border shadow-2xl overflow-hidden z-50 flex flex-col"
             style={{ height: '480px', background: 'rgba(8,7,20,0.97)', borderColor: 'rgba(99,102,241,0.25)', backdropFilter: 'blur(20px)' }}>
 
+            <ChatMascotScene variant="header" />
+
             {/* Header */}
-            <div className="px-5 py-4 border-b flex items-center gap-3" style={{ borderColor: 'rgba(99,102,241,0.12)' }}>
+            <div className="px-5 py-4 border-b border-t flex items-center gap-3" style={{ borderColor: 'rgba(99,102,241,0.12)' }}>
               <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
                 style={{ background: 'linear-gradient(135deg, #6366f1, #7c3aed)' }}>
                 <Sparkles className="w-4 h-4 text-white" />
@@ -133,6 +150,8 @@ export default function BigBrotherChat() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <RobotIntro />
     </>
   );
 }

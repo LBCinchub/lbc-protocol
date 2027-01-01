@@ -164,3 +164,215 @@ body{background:#05080F}
     animation: logo-breathe 4s ease-in-out infinite;
   }
 }
+
+/* ---- Chat mascot: robot bob ------------------------------------------------
+   The mascot robot in the chat scene bobs gently. Only animates when the
+   user has NOT requested reduced motion. (The wall logo's breathing is the
+   canonical .logo-breathe above, applied by LBCLogo / the scene.) */
+@keyframes mascot-bob {
+  from {
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-bob {
+    animation: mascot-bob 3.4s ease-in-out infinite alternate;
+  }
+}
+
+/* ---- One-time robot intro -------------------------------------------------
+   First visit only (localStorage flag in RobotIntro.jsx): three robots run
+   in from the right chasing each other, the chasers catch the lead robot
+   and comically drag it back off to the right. The stage is
+   pointer-events-none. Robots sit invisible (opacity 0, off-stage) unless
+   the animation applies, and the animation only applies when the user has
+   NOT requested reduced motion — the component also refuses to render
+   under reduced motion. */
+.intro-bot {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  opacity: 0;
+  will-change: transform;
+}
+
+.intro-heart {
+  position: absolute;
+  opacity: 0;
+}
+
+.intro-heart-1 {
+  left: 58.5vw;
+  bottom: 106px;
+  width: 18px;
+}
+
+.intro-heart-2 {
+  left: 61.5vw;
+  bottom: 120px;
+  width: 13px;
+}
+
+@keyframes intro-bob {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-4.5px) rotate(2deg);
+  }
+}
+
+@keyframes intro-run-a {
+  0% {
+    transform: translateX(104vw) rotate(0deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  26% {
+    transform: translateX(57vw) rotate(0deg);
+  }
+  34% {
+    transform: translateX(55.5vw) translateY(-7px);
+  }
+  42% {
+    transform: translateX(56vw) translateY(0);
+  }
+  55% {
+    transform: translateX(57vw) rotate(-9deg);
+  }
+  64% {
+    transform: translateX(64vw) rotate(-11deg) translateY(-2px);
+  }
+  78% {
+    transform: translateX(79vw) rotate(-9deg);
+  }
+  90% {
+    transform: translateX(95vw) rotate(-7deg);
+    opacity: 1;
+  }
+  98% {
+    transform: translateX(106vw) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(108vw) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-run-b {
+  0% {
+    transform: translateX(109vw) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(63.5vw) rotate(0deg);
+  }
+  38% {
+    transform: translateX(60.5vw) translateY(-5px);
+  }
+  46% {
+    transform: translateX(60.5vw) translateY(0);
+  }
+  55% {
+    transform: translateX(61.5vw) rotate(3deg);
+  }
+  70% {
+    transform: translateX(80vw) rotate(2deg);
+  }
+  88% {
+    transform: translateX(99vw) rotate(2deg);
+    opacity: 1;
+  }
+  98% {
+    transform: translateX(109vw);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(111vw);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-run-c {
+  0% {
+    transform: translateX(113vw) rotate(0deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  34% {
+    transform: translateX(67.5vw) rotate(0deg);
+  }
+  44% {
+    transform: translateX(64.5vw) translateY(-5px);
+  }
+  52% {
+    transform: translateX(64.5vw) translateY(0);
+  }
+  60% {
+    transform: translateX(65.5vw) rotate(3deg);
+  }
+  74% {
+    transform: translateX(84vw) rotate(2deg);
+  }
+  90% {
+    transform: translateX(103vw) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(113vw);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-heart-pop {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  62% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-bob {
+    animation: intro-bob 0.26s ease-in-out infinite alternate;
+  }
+  .intro-bot-a {
+    animation: intro-run-a 5.6s ease-in-out forwards;
+  }
+  .intro-bot-b {
+    animation: intro-run-b 5.6s ease-in-out forwards;
+  }
+  .intro-bot-c {
+    animation: intro-run-c 5.6s ease-in-out forwards;
+  }
+  .intro-heart {
+    animation: intro-heart-pop 5.6s ease-out forwards;
+  }
+  .intro-heart-2 {
+    animation-delay: 0.15s;
+  }
+}
