@@ -122,7 +122,7 @@ body{background:#05080F}
    prefers-reduced-motion. */
 @keyframes star-sway {
   from {
-    transform: translate3d(-6px, -2px, 0) scale(1.03);
+    transform: translate3d(-6px, 0, 0) scale(1.03);
   }
   to {
     transform: translate3d(6px, 2px, 0) scale(1.03);
