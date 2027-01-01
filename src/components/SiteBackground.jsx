@@ -16,9 +16,11 @@ import React, { useMemo } from 'react';
  *    connected-node motif reading as a constellation among the stars.
  *
  * Static-first and canvas-free: stars are deterministic SVG points
- * (seeded LCG, identical on every render). The only motion is a subtle
- * opacity twinkle on a few stars, defined in index.css and fully
- * disabled under prefers-reduced-motion. Pointer-transparent, aria-hidden.
+ * (seeded LCG, identical on every render). Motion: a subtle opacity
+ * twinkle on a few stars, plus a gentle whole-sky sway/drift of the
+ * star layers (canonical keyframes in index.css, shared exactly with
+ * the other LBC properties) — all fully disabled under
+ * prefers-reduced-motion. Pointer-transparent, aria-hidden.
  */
 
 // Deterministic pseudo-random generator so the field is identical on
@@ -201,10 +203,17 @@ export function Starfield({ className = '', variant = 'calm', seed = 11 }) {
       focusable="false"
     >
       <HaloDefs idPrefix={idPrefix} />
-      <StarCircles stars={layers.far} idPrefix={idPrefix} />
-      {layers.band && <StarCircles stars={layers.band} idPrefix={idPrefix} />}
-      <StarCircles stars={layers.mid} idPrefix={idPrefix} />
-      {layers.near && <StarCircles stars={layers.near} idPrefix={idPrefix} halos />}
+      {/* Layer 1 (far + milky-way band) sways; layer 2 (mid + near)
+          drifts against it — canonical timings in index.css, identical
+          across the LBC properties; still under reduced motion. */}
+      <g className="star-sway">
+        <StarCircles stars={layers.far} idPrefix={idPrefix} />
+        {layers.band && <StarCircles stars={layers.band} idPrefix={idPrefix} />}
+      </g>
+      <g className="star-drift">
+        <StarCircles stars={layers.mid} idPrefix={idPrefix} />
+        {layers.near && <StarCircles stars={layers.near} idPrefix={idPrefix} halos />}
+      </g>
     </svg>
   );
 }

@@ -338,7 +338,7 @@ export default function Home() {
               {/* Brand */}
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-3">
-                  <LBCLogo size={64} />
+                  <LBCLogo variant="footer" />
                   <div>
                     <p className="text-white font-black text-base">LBC Protocol</p>
                     <p className="text-slate-600 text-[10px] tracking-wide">LBCHUB.IO</p>
