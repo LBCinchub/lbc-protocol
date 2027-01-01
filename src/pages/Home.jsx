@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import AppPoll from '@/components/AppPoll';
 import LBCLogo from '@/components/LBCLogo';
+import SiteBackground from '@/components/SiteBackground';
 import NavBar from '@/components/home/NavBar';
 import HeroSection from '@/components/home/HeroSection';
 import TokenSection from '@/components/home/TokenSection';
@@ -115,26 +116,11 @@ function DomainCard({ domain, index }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#04040f] text-white overflow-x-hidden" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-transparent text-white overflow-x-hidden" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
 
-      {/* ── BACKGROUNDS ── */}
-      <div className="fixed inset-0 pointer-events-none select-none overflow-hidden">
-        {/* Top purple glow */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[600px]"
-          style={{ background: 'radial-gradient(ellipse, rgba(79,70,229,0.15) 0%, transparent 65%)' }} />
-        {/* Left amber orb */}
-        <div className="absolute top-1/3 -left-20 w-80 h-80 blur-3xl"
-          style={{ background: 'radial-gradient(circle, rgba(251,191,36,0.06) 0%, transparent 70%)' }} />
-        {/* Right violet orb */}
-        <div className="absolute top-2/3 -right-20 w-96 h-96 blur-3xl"
-          style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)' }} />
-        {/* Bottom glow */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-64 blur-3xl"
-          style={{ background: 'radial-gradient(ellipse, rgba(99,102,241,0.06) 0%, transparent 70%)' }} />
-        {/* Grid */}
-        <div className="absolute inset-0 opacity-[0.016]"
-          style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', backgroundSize: '72px 72px' }} />
-      </div>
+      {/* ── BACKGROUNDS — lbc.network space wallpaper: same starfield +
+          nebula in the exact logo palette on the #05080F base ── */}
+      <SiteBackground />
 
       {/* ── NAV ── */}
       <NavBar />
@@ -352,7 +338,7 @@ export default function Home() {
               {/* Brand */}
               <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-3">
-                  <LBCLogo size={40} radius="rounded-xl" />
+                  <LBCLogo size={64} />
                   <div>
                     <p className="text-white font-black text-base">LBC Protocol</p>
                     <p className="text-slate-600 text-[10px] tracking-wide">LBCHUB.IO</p>

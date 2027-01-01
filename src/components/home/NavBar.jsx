@@ -36,7 +36,7 @@ export default function NavBar() {
       }}>
       {/* Logo */}
       <div className="flex items-center gap-2.5">
-        <LBCLogo size={32} />
+        <LBCLogo size={scrolled ? 56 : 64} />
         <span className="font-black text-base tracking-tight text-white">LBC Protocol</span>
       </div>
 
