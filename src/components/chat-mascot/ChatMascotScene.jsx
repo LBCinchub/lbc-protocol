@@ -2,15 +2,21 @@ import React from 'react';
 import LBCLogo from '@/components/LBCLogo';
 import CuteRobot from './CuteRobot';
 
-// The chat mascot scene: the cute robot standing in front of a wall, with
-// the property's REAL logo hanging on the wall behind it. The logo is the
-// central LBCLogo component (the approved transparent artwork, byte-exact)
-// — never a redraw. The wall logo breathes with the app's canonical
-// .logo-breathe glow (the header placement uses LBCLogo's own breathing
-// 'footer' variant; the small launcher placement wraps the default variant
-// in the same canonical class). The robot bobs gently; animations only
-// run under prefers-reduced-motion: no-preference.
-export default function ChatMascotScene({ variant = 'header' }) {
+// The chat mascot scene: the cute dark robot standing in front of a wall,
+// with the property's REAL logo hanging on the wall behind it. The logo is
+// the central LBCLogo component (the approved transparent artwork,
+// byte-exact) — never a redraw. The wall logo breathes, and its light
+// radiates from the CENTER of the logo outward — a radial core glow in
+// the logo's own violet (.mascot-core-glow in index.css) swelling and
+// easing on a ~4s cycle, like the bright middle of the LBC Network mark.
+// The robot bobs gently; animations only run under
+// prefers-reduced-motion: no-preference.
+//
+// When a visitor types a trick command in the chat ("run", "jump",
+// "take a nap"...), the chat passes the trick name down and the robot
+// performs it — see robotTricks.js and the .trick-* keyframes in
+// index.css. Under reduced motion the chat never sets a trick.
+export default function ChatMascotScene({ variant = 'header', trick = null }) {
   const isHeader = variant === 'header';
   return (
     <div
@@ -21,15 +27,20 @@ export default function ChatMascotScene({ variant = 'header' }) {
       }}
       aria-hidden="true"
     >
-      {/* logo on the wall */}
+      {/* logo on the wall — light radiating from its center outward */}
       <div className={`absolute left-1/2 -translate-x-1/2 ${isHeader ? 'top-3' : 'top-[7px]'}`}>
-        {isHeader ? (
-          <LBCLogo variant="footer" />
-        ) : (
-          <span className="logo-breathe inline-flex">
-            <LBCLogo variant="default" />
+        <span
+          className="mascot-wall-logo inline-flex"
+          style={{
+            '--mascot-glow': 'rgba(124,58,237,0.55)',
+            '--mascot-glow-core': 'rgba(216,200,255,0.95)',
+          }}
+        >
+          <span className="mascot-core-glow" />
+          <span className="relative inline-flex">
+            {isHeader ? <LBCLogo variant="footer" /> : <LBCLogo variant="default" />}
           </span>
-        )}
+        </span>
       </div>
 
       {/* baseboard */}
@@ -42,13 +53,26 @@ export default function ChatMascotScene({ variant = 'header' }) {
       />
 
       {/* the robot, standing in front of the wall */}
-      <div className="mascot-bob absolute left-1/2 -translate-x-1/2 bottom-[4%]">
-        <CuteRobot
-          eye="#A78BFA"
-          accent="#7C3AED"
-          accent2="#6366F1"
-          style={{ height: isHeader ? 88 : 46, width: 'auto', display: 'block' }}
-        />
+      <div
+        className="absolute left-1/2 bottom-[4%]"
+        style={{ transform: 'translateX(-50%)' }}
+      >
+        <div className={trick ? `mascot-trick trick-${trick}` : undefined}>
+          <div className="mascot-bob">
+            <CuteRobot
+              eye="#A78BFA"
+              accent="#7C3AED"
+              accent2="#6366F1"
+              style={{ height: isHeader ? 88 : 46, width: 'auto', display: 'block' }}
+            />
+          </div>
+        </div>
+        {trick === 'nap' && (
+          <span className="mascot-zzz">
+            Z<i>z</i>
+            <i>z</i>
+          </span>
+        )}
       </div>
     </div>
   );

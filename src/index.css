@@ -171,16 +171,278 @@ body{background:#05080F}
    canonical .logo-breathe above, applied by LBCLogo / the scene.) */
 @keyframes mascot-bob {
   from {
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   to {
-    transform: translateX(-50%) translateY(-3px);
+    transform: translateY(-3px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .mascot-bob {
     animation: mascot-bob 3.4s ease-in-out infinite alternate;
+  }
+}
+
+/* ---- Chat mascot: wall logo light from the center -------------------------
+   In the chat scene, the wall logo's breathing light radiates from the
+   CENTER of the logo outward — a radial core glow in the logo's own
+   violet (.mascot-core-glow) swelling and easing on the same ~4s cycle,
+   like the bright middle of the LBC Network mark — never a flat outer
+   glow. Only animates when the user has NOT requested reduced motion. */
+.mascot-wall-logo {
+  position: relative;
+}
+
+.mascot-core-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    var(--mascot-glow-core, rgba(216, 200, 255, 0.95)) 0%,
+    var(--mascot-glow, rgba(124, 58, 237, 0.55)) 38%,
+    transparent 68%
+  );
+}
+
+@keyframes mascot-logo-breathe {
+  from {
+    filter: brightness(0.97);
+  }
+  to {
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes mascot-core-breathe {
+  from {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-wall-logo {
+    animation: mascot-logo-breathe 4s ease-in-out infinite alternate;
+  }
+  .mascot-core-glow {
+    animation: mascot-core-breathe 4s ease-in-out infinite alternate;
+  }
+}
+
+/* ---- Chat mascot: robot tricks -------------------------------------------
+   When a visitor types a trick command in the chat (see robotTricks.js),
+   the chat sets the matching .trick-* class on the robot and it performs:
+   run, jump, dance, wave, nap, somersault, sit, stand. The "Zzz" for the
+   nap lives in .mascot-zzz. Every trick only animates when the user has
+   NOT requested reduced motion — and the chat never sets a trick at all
+   under reduced motion, so the robot stays politely still. */
+.mascot-zzz {
+  position: absolute;
+  right: -10px;
+  top: -16px;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 1px;
+  color: #d6c9ff;
+  text-shadow: 0 0 8px rgba(124, 58, 237, 0.65);
+  pointer-events: none;
+}
+
+.mascot-zzz i {
+  font-style: normal;
+  font-size: 11px;
+  vertical-align: super;
+}
+
+.mascot-zzz i + i {
+  font-size: 8px;
+}
+
+@keyframes mascot-zzz-float {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.8) rotate(-6deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.1) rotate(6deg);
+  }
+}
+
+@keyframes trick-run {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  18% {
+    transform: translateX(-30px) rotate(-5deg);
+  }
+  38% {
+    transform: translateX(26px) rotate(5deg);
+  }
+  58% {
+    transform: translateX(-20px) rotate(-4deg);
+  }
+  78% {
+    transform: translateX(12px) rotate(3deg);
+  }
+}
+
+@keyframes trick-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  18% {
+    transform: translateY(2px) scale(1.06, 0.9);
+  }
+  45% {
+    transform: translateY(-26px) scale(0.97, 1.04);
+  }
+  70% {
+    transform: translateY(0) scale(1.04, 0.94);
+  }
+  85% {
+    transform: translateY(-6px) scale(1, 1);
+  }
+}
+
+@keyframes trick-dance {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  15% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+  30% {
+    transform: translateY(0) rotate(8deg);
+  }
+  45% {
+    transform: translateY(-10px) rotate(-8deg);
+  }
+  60% {
+    transform: translateY(0) rotate(0deg);
+  }
+  80% {
+    transform: translateY(-12px) rotate(350deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes trick-somersault {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-20px) rotate(140deg);
+  }
+  65% {
+    transform: translateY(-16px) rotate(300deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+@keyframes trick-nap {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  22%,
+  72% {
+    transform: rotate(76deg) translateY(6px);
+  }
+}
+
+@keyframes trick-sit {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  30%,
+  70% {
+    transform: translateY(9px) scaleY(0.86);
+  }
+}
+
+@keyframes trick-stand {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  35% {
+    transform: translateY(-5px) scaleY(1.04);
+  }
+  70% {
+    transform: translateY(0) scaleY(0.98);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes trick-wave-arm {
+  from {
+    transform: rotate(4deg);
+  }
+  to {
+    transform: rotate(-42deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-zzz {
+    animation: mascot-zzz-float 2.6s ease-out forwards;
+  }
+  .trick-run {
+    animation: trick-run 1.8s ease-in-out;
+  }
+  .trick-jump {
+    animation: trick-jump 0.8s ease-in-out;
+  }
+  .trick-dance {
+    animation: trick-dance 2s ease-in-out;
+  }
+  .trick-somersault {
+    animation: trick-somersault 1s ease-in-out;
+    transform-origin: 50% 50%;
+  }
+  .trick-nap {
+    animation: trick-nap 2.6s ease-in-out;
+    transform-origin: 50% 96%;
+  }
+  .trick-sit {
+    animation: trick-sit 1.4s ease-in-out;
+    transform-origin: 50% 100%;
+  }
+  .trick-stand {
+    animation: trick-stand 0.9s ease-in-out;
+    transform-origin: 50% 100%;
+  }
+  .trick-wave .robot-arm-r {
+    animation: trick-wave-arm 0.32s ease-in-out 4 alternate;
+    transform-box: fill-box;
+    transform-origin: 62% 6%;
   }
 }
 

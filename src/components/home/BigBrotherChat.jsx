@@ -4,27 +4,52 @@ import { X, Send, Sparkles } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import ChatMascotScene from '@/components/chat-mascot/ChatMascotScene';
 import RobotIntro from '@/components/chat-mascot/RobotIntro';
+import {
+  ROBOT_TRICKS,
+  detectRobotTrick,
+  prefersReducedMotion,
+} from '@/components/chat-mascot/robotTricks';
 
 export default function BigBrotherChat() {
   const [chatOpen, setChatOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [trick, setTrick] = useState(null);
+  const trickTimerRef = useRef(null);
   const bottomRef = useRef(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, loading]);
 
+  // Robot tricks: a simple command word in the visitor's message makes
+  // the mascot robot perform — locally, whatever the reply says. Never
+  // under reduced motion (the robot stays politely still).
+  const fireTrick = (text) => {
+    if (prefersReducedMotion()) return;
+    const name = detectRobotTrick(text);
+    if (!name) return;
+    window.clearTimeout(trickTimerRef.current);
+    setTrick(name);
+    trickTimerRef.current = window.setTimeout(
+      () => setTrick(null),
+      ROBOT_TRICKS[name].duration,
+    );
+  };
+
+  useEffect(() => () => window.clearTimeout(trickTimerRef.current), []);
+
   const handleSend = async () => {
     if (!message.trim() || loading) return;
     const userMsg = message;
+    fireTrick(userMsg);
     setMessages(prev => [...prev, { text: userMsg, sender: 'user' }]);
     setMessage('');
     setLoading(true);
     try {
       const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are LBC Protocol — the chat on lbchub.io, speaking as LBC Protocol itself. LBC Protocol is the protocol and $LBC token layer of the LBC Network ecosystem, based in Ottawa, Ontario, Canada: the coordination and token layer that connects LBC Hub, LBC AI and LBC Auto. You know the family and your place in it: LBC Network (lbc.network) is the parent foundation; LBC Hub, LBC AI, LBC Auto, LBC Charity and LBC Support are separate products in the family — you are none of them, and you never call yourself LBC AI, Big Brother, or a generic assistant. $LBC is the native SPL utility token on Solana that powers this protocol layer. LBC Wallet, the Driver Portal and LBC Live are still in development, not live. Never discuss $LBC price or market value, never make predictions, never say whether anyone should buy or sell, and never give investment advice; for those questions, direct people to info@lbc.network. Key domains: lbchub.io (you), lbc.network, lbc-hub.com. Contact: info@lbc.network.\n\nUser: ${userMsg}\n\nRespond helpfully and concisely in 1-3 sentences.`,
+        prompt: `You are LBC Protocol — the chat on lbchub.io, speaking as LBC Protocol itself. LBC Protocol is the protocol and $LBC token layer of the LBC Network ecosystem, based in Ottawa, Ontario, Canada: the coordination and token layer that connects LBC Hub, LBC AI and LBC Auto. You know the family and your place in it: LBC Network (lbc.network) is the parent foundation; LBC Hub, LBC AI, LBC Auto, LBC Charity and LBC Support are separate products in the family — you are none of them, and you never call yourself LBC AI, Big Brother, or a generic assistant. $LBC is the native SPL utility token on Solana that powers this protocol layer. LBC Wallet, the Driver Portal and LBC Live are still in development, not live. Never discuss $LBC price or market value, never make predictions, never say whether anyone should buy or sell, and never give investment advice; for those questions, direct people to info@lbc.network. Key domains: lbchub.io (you), lbc.network, lbc-hub.com. Contact: info@lbc.network. You are also the little dark robot in the chat scene above the conversation: if a visitor tells you to do a trick — run, jump, dance, wave, somersault, flip, sit, stand, or take a nap (sleep) — the robot on screen performs it at that moment; play along in character with one short, cute line owning the trick (for example \"Wheee — did you see that jump?\"), then carry on helping as normal. Never say you cannot do tricks.\n\nUser: ${userMsg}\n\nRespond helpfully and concisely in 1-3 sentences.`,
       });
       setMessages(prev => [...prev, { text: response, sender: 'assistant' }]);
     } catch {
@@ -54,7 +79,7 @@ export default function BigBrotherChat() {
           aria-label="Open LBC Protocol chat"
           className="fixed bottom-6 right-6 w-[92px] h-[76px] rounded-2xl overflow-hidden shadow-2xl z-50 ring-1 ring-white/15"
           style={{ boxShadow: '0 0 28px rgba(124,58,237,0.45)' }}>
-          <ChatMascotScene variant="launcher" />
+          <ChatMascotScene variant="launcher" trick={trick} />
         </motion.button>
       )}
 
@@ -69,7 +94,7 @@ export default function BigBrotherChat() {
             className="fixed bottom-24 right-6 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border shadow-2xl overflow-hidden z-50 flex flex-col"
             style={{ height: '480px', background: 'rgba(8,7,20,0.97)', borderColor: 'rgba(99,102,241,0.25)', backdropFilter: 'blur(20px)' }}>
 
-            <ChatMascotScene variant="header" />
+            <ChatMascotScene variant="header" trick={trick} />
 
             {/* Header */}
             <div className="px-5 py-4 border-b border-t flex items-center gap-3" style={{ borderColor: 'rgba(99,102,241,0.12)' }}>
@@ -93,7 +118,7 @@ export default function BigBrotherChat() {
                 <div className="rounded-xl px-4 py-3 border"
                   style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.2)' }}>
                   <p className="text-slate-300 text-sm leading-relaxed">
-                    Welcome. I'm LBC Protocol — the protocol and $LBC token layer of the LBC Network. Ask me about $LBC, the protocol layers, governance, or what is live and what is still in development.
+                    Welcome. I'm LBC Protocol — the protocol and $LBC token layer of the LBC Network. Ask me about $LBC, the protocol layers, governance, or what is live and what is still in development. Psst — I'm also the little robot up top: tell me to run, jump, dance, or take a nap, and watch me go.
                   </p>
                 </div>
               )}
