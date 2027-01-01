@@ -112,3 +112,55 @@ body{background:#05080F}
     animation-iteration-count: infinite;
   }
 }
+
+/* Star sway + drift — the whole sky gently swinging. Canonical motion
+   values, copied exactly across lbc.network, lbc-hub-app, lbc-auto
+   (landing) and lbc-protocol (the copy-the-colour rule applies to motion
+   too): layer 1 sways ±6px on an 11s ease-in-out alternate cycle,
+   layer 2 drifts the opposite way on a 17s cycle. A 1.03 scale keeps
+   the field edge-to-edge while it moves. Fully still under
+   prefers-reduced-motion. */
+@keyframes star-sway {
+  from {
+    transform: translate3d(-6px, -2px, 0) scale(1.03);
+  }
+  to {
+    transform: translate3d(6px, 2px, 0) scale(1.03);
+  }
+}
+@keyframes star-drift {
+  from {
+    transform: translate3d(5px, -3px, 0) scale(1.03);
+  }
+  to {
+    transform: translate3d(-5px, 3px, 0) scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-sway {
+    animation: star-sway 11s ease-in-out infinite alternate;
+  }
+  .star-drift {
+    animation: star-drift 17s ease-in-out infinite alternate;
+  }
+}
+
+/* Logo breathing — a slow, calm brightness/glow swell, like a heartbeat
+   breathing in and out (Tarek, Dec 31, 2026). 4s ease-in-out cycle,
+   violet glow in the logo's own palette (#A34FE0). Applied by the
+   central LBCLogo component to header/large placements only; fully
+   disabled under prefers-reduced-motion. */
+@keyframes logo-breathe {
+  0%,
+  100% {
+    filter: brightness(1) drop-shadow(0 0 10px rgba(163, 79, 224, 0.28));
+  }
+  50% {
+    filter: brightness(1.16) drop-shadow(0 0 22px rgba(163, 79, 224, 0.5));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .logo-breathe {
+    animation: logo-breathe 4s ease-in-out infinite;
+  }
+}
