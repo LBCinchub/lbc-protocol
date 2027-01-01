@@ -20,13 +20,21 @@ export default function ChatMascotScene({ variant = 'header', trick = null }) {
   const isHeader = variant === 'header';
   return (
     <div
-      className={`relative w-full overflow-hidden shrink-0 ${isHeader ? 'h-[128px]' : 'h-full'}`}
-      style={{
-        background:
-          'repeating-linear-gradient(90deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 26px), linear-gradient(180deg, #120A33 0%, #0A0620 72%, #060313 100%)',
-      }}
+      className={`relative w-full shrink-0 ${isHeader ? 'h-[112px]' : 'h-full'}`}
       aria-hidden="true"
     >
+      {/* wall — clipped to the scene box on its own layer, so the robot
+          layer above it can overflow visibly when a trick needs room */}
+      <div
+        className={`absolute inset-0 overflow-hidden ${isHeader ? '' : 'rounded-2xl'}`}
+        style={{
+          background:
+            'repeating-linear-gradient(90deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 26px), linear-gradient(180deg, #120A33 0%, #0A0620 72%, #060313 100%)',
+        }}
+      >
+        {/* baseboard */}
+        <div className="absolute inset-x-0 bottom-0 h-[11%] bg-white/[0.05] border-t border-white/10" />
+      </div>
       {/* logo on the wall — light radiating from its center outward */}
       <div className={`absolute left-1/2 -translate-x-1/2 ${isHeader ? 'top-3' : 'top-[7px]'}`}>
         <span
@@ -43,13 +51,10 @@ export default function ChatMascotScene({ variant = 'header', trick = null }) {
         </span>
       </div>
 
-      {/* baseboard */}
-      <div className="absolute inset-x-0 bottom-0 h-[11%] bg-white/[0.05] border-t border-white/10" />
-
       {/* floor shadow */}
       <div
         className="absolute left-1/2 -translate-x-1/2 bottom-[3%] rounded-[50%] bg-black/50 blur-[3px]"
-        style={{ width: isHeader ? 74 : 40, height: isHeader ? 10 : 6 }}
+        style={{ width: isHeader ? 56 : 32, height: isHeader ? 8 : 5 }}
       />
 
       {/* the robot, standing in front of the wall */}
@@ -63,7 +68,7 @@ export default function ChatMascotScene({ variant = 'header', trick = null }) {
               eye="#A78BFA"
               accent="#7C3AED"
               accent2="#6366F1"
-              style={{ height: isHeader ? 88 : 46, width: 'auto', display: 'block' }}
+              style={{ height: isHeader ? 68 : 38, width: 'auto', display: 'block' }}
             />
           </div>
         </div>
