@@ -46,7 +46,7 @@ export default function ChatMascotScene({ variant = 'header', trick = null }) {
         >
           <span className="mascot-core-glow" />
           <span className="relative inline-flex">
-            {isHeader ? <LBCLogo variant="footer" /> : <LBCLogo variant="default" />}
+            {isHeader ? <LBCLogo variant="wall" /> : <LBCLogo variant="wallSm" />}
           </span>
         </span>
       </div>

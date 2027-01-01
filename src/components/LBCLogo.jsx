@@ -31,13 +31,15 @@ export const LOGO_SIZES = {
   footer: 64, // footer brand block
   error: 56, // error / not-registered screen
   default: 32,
+  wall: 96, // chat-mascot wall, panel scene (~1.5x footer)
+  wallSm: 48, // chat-mascot wall, corner launcher scene (1.5x default)
 };
 
 // Placements that breathe: a slow 4s brightness/glow swell (the
 // .logo-breathe keyframes in index.css; off under prefers-reduced-motion).
 // Headers and large placements breathe; the tiny default placement stays
 // calm so dense toolbars are never distracting.
-const BREATHING_VARIANTS = new Set(['nav', 'navScrolled', 'footer', 'error']);
+const BREATHING_VARIANTS = new Set(['nav', 'navScrolled', 'footer', 'error', 'wall']);
 
 export default function LBCLogo({ variant = 'default', className = '' }) {
   const size = LOGO_SIZES[variant] ?? LOGO_SIZES.default;
